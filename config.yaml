@@ -1,0 +1,62 @@
+# Model Configuration
+models:
+  openai:
+    embedding_model: "text-embedding-3-small"
+    llm_model: "gpt-5-mini-2025-08-07"
+    temperature: 0.1
+
+  perplexity:
+    model: "sonar"
+    timeout: 30
+
+# RAG Configuration
+rag:
+  chunk_size: 1024
+  chunk_overlap: 200
+  similarity_top_k: 10
+
+# Search Configuration
+search:
+  report_years:
+    - "2024"
+    - "2025"
+
+  url_keywords:
+    - "investor"
+    - "csr"
+    - "sustainability"
+    - "responsibility"
+    - "annual-report"
+    - "esg"
+
+  document_types:
+    - "Annual Report"
+    - "Sustainability Report"
+    - "ESG Report"
+    - "Impact Report"
+    - "Integrated Report"
+
+# PDF Download Configuration
+pdf:
+  connection_timeout: 30
+  read_timeout: 300
+  streaming_chunk_size: 8192
+  default_year: "2024"
+
+# Prompts
+prompts:
+  perplexity_search: |
+    Find PDF download links for {company_name} reports from {year_range}.
+    Search for: {report_types}.
+    Website: {company_website}.
+    IMPORTANT: List the complete PDF URLs in your response.
+    Format each URL as: https://...
+
+  fallback_search: |
+    {company_name} {company_website} CSR initiatives activities corporate social responsibility {year}
+
+  csr_extraction:
+    budget: "What is the CSR budget or corporate social responsibility spending amount? Provide the specific monetary value if mentioned."
+    focus_areas: "What are the main CSR focus areas, themes, or sectors? List them clearly."
+    committee_members: "Who are the CSR committee members or responsible executives? Provide names and roles if available."
+    implementation_partners: "Which implementation partners, NGOs, or foundations does the company work with for CSR activities? List the organization names."
